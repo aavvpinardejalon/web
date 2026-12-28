@@ -41,7 +41,6 @@ collections:
               - { label: "URL de imagen de respaldo (Unsplash)", name: "imagenFallback", widget: "string", required: false }
               - { label: "Descripción de la actividad", name: "descripcion", widget: "text" }
               - { label: "Enlace a Google Calendar (solo futuros)", name: "enlaceCalendar", widget: "string", required: false }
-              - { label: "Texto para compartir en WhatsApp", name: "textoWhatsApp", widget: "text", required: false }
 
       # 2. Gestión de Muro Comunitario / Noticias (data/noticias.json)
       - name: "noticias"

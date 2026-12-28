@@ -858,7 +858,7 @@ button, input, textarea {
 
 .event-actions-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 0.6rem;
     padding-top: 1rem;
     border-top: 1px solid #EEF2F6;

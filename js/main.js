@@ -403,8 +403,6 @@ async function loadEvents() {
         const fallbackImg = ev.imagenFallback || "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80";
         const textoDesc = ev.descripcion || ev.resumen || "";
         const calendarLink = ev.enlaceCalendar || ev.calendarUrl || "eventos.html";
-        const waText = ev.textoWhatsApp || ev.whatsappTexto || ev.titulo;
-        const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
 
         const footerActionsHtml = !past
             ? `
@@ -420,15 +418,6 @@ async function loadEvents() {
                             <line x1="3" y1="10" x2="21" y2="10"></line>
                         </svg>
                         Añadir a Calendar
-                    </a>
-                    <a href="${waUrl}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn-event-action btn-wa-share">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/>
-                        </svg>
-                        Compartir WhatsApp
                     </a>
                 </div>
             `

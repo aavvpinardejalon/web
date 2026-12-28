@@ -210,7 +210,7 @@
                         <section>
                             <h3>4. Exclusión de responsabilidad sobre enlaces externos</h3>
                             <p>
-                                Esta web incluye enlaces a plataformas de terceros (formularios de inscripción, Google Calendar, WhatsApp, redes sociales o vídeos embebidos). La asociación no se responsabiliza de los contenidos, disponibilidad ni políticas de privacidad de dichos sitios externos.
+                                Esta web incluye enlaces a plataformas de terceros (formularios de inscripción, Google Calendar, redes sociales o vídeos embebidos). La asociación no se responsabiliza de los contenidos, disponibilidad ni políticas de privacidad de dichos sitios externos.
                             </p>
                         </section>
                     </div>
