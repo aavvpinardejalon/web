@@ -163,7 +163,7 @@ function createNewsCardHtml(post) {
     const etiquetas = Array.isArray(post.etiquetas) ? post.etiquetas : [];
     const resumenTexto = post.resumen || post.texto || "";
     const metaSub = [post.tiempoRelativo, post.ubicacion].filter(Boolean).join(" · ");
-    const isLiked = likedPosts.has(post.id);
+    const isLiked = false; // sin likes en noticias
     const currentLikes = (Number(post.likes) || 0) + (isLiked ? 1 : 0);
 
     const imageBlock = post.imagen
@@ -216,10 +216,6 @@ function createNewsCardHtml(post) {
             </div>
 
             <footer class="post-footer">
-                <button type="button" class="like-btn ${isLiked ? "is-liked" : ""}" aria-label="Me gusta esta publicación">
-                    <span class="heart-icon">♥</span>
-                    <span class="like-count">${currentLikes}</span>
-                </button>
                 <button type="button" class="post-read-more news-read-btn" data-news-id="${escapeHtml(post.id)}">Leer comunicado completo &rarr;</button>
             </footer>
         </article>
@@ -409,22 +405,6 @@ function bindArchiveEvents() {
 
     if (container) {
         container.addEventListener("click", (e) => {
-            const likeBtn = e.target.closest(".like-btn");
-            if (likeBtn) {
-                const card = likeBtn.closest("[data-post-id]");
-                const postId = card ? card.dataset.postId : "";
-                const countEl = likeBtn.querySelector(".like-count");
-                const count = parseInt(countEl.textContent, 10) || 0;
-                const liked = likeBtn.classList.toggle("is-liked");
-
-                countEl.textContent = liked ? count + 1 : count - 1;
-                if (postId) {
-                    if (liked) likedPosts.add(postId);
-                    else likedPosts.delete(postId);
-                }
-                return;
-            }
-
             const hashtagBtn = e.target.closest(".hashtag");
             if (hashtagBtn && hashtagBtn.dataset.tag) {
                 setActiveTagUI(hashtagBtn.dataset.tag);

@@ -67,7 +67,6 @@ collections:
                 name: "etiquetas"
                 widget: "list"
                 default: ["Movilidad"]
-              - { label: "Contador inicial de Me gusta (♥)", name: "likes", widget: "number", default: 10, value_type: "int" }
               - { label: "Enlace del comunicado", name: "enlaceUrl", widget: "string", default: "noticias.html" }
 
       # 3. Gestión de Galería Multimedia de Fotos y Vídeos (data/galeria.json)

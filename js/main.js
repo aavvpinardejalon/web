@@ -513,10 +513,6 @@ async function loadFeed() {
                 </div>
 
                 <footer class="post-footer">
-                    <button type="button" class="like-btn" aria-label="Me gusta esta publicación">
-                        <span class="heart-icon">♥</span>
-                        <span class="like-count">${Number(post.likes) || 0}</span>
-                    </button>
                     <button type="button" class="post-read-more news-read-btn" data-news-id="${escapeHtml(post.id)}">Leer comunicado completo &rarr;</button>
                 </footer>
             </article>
@@ -734,15 +730,6 @@ function initInteractions() {
     const feedContainer = document.getElementById("feed-container");
     if (feedContainer) {
         feedContainer.addEventListener("click", (e) => {
-            const likeBtn = e.target.closest(".like-btn");
-            if (likeBtn) {
-                const countEl = likeBtn.querySelector(".like-count");
-                const count = parseInt(countEl.textContent, 10) || 0;
-                const liked = likeBtn.classList.toggle("is-liked");
-                countEl.textContent = liked ? count + 1 : count - 1;
-                return;
-            }
-
             const hashtagBtn = e.target.closest(".hashtag");
             if (hashtagBtn && hashtagBtn.dataset.tag) {
                 filterPosts(hashtagBtn.dataset.tag);
