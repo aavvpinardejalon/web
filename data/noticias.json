@@ -180,6 +180,21 @@
         "AUVASA",
         "VA30"
       ]
+    },
+    {
+      "resumen": "Pinar de Jalón elegido próximo emplazamiento para los lanzamientos de cohetes de la ESA (Agencia Espacial Europea, por sus siglas).",
+      "autor": "AAVV Pinar de Jalón",
+      "enlaceUrl": "noticias.html#proyecto_espacial",
+      "tiempoRelativo": "28/12/2026",
+      "imagen": "/img/uploads/esa_emblem_seal.png",
+      "titulo": "Prueba",
+      "id": "prueba",
+      "contenidoCompleto": "Pinar de Jalón elegido próximo emplazamiento para los lanzamientos de cohetes de la ESA (Agencia Espacial Europea, por sus siglas).\nSe creará un mega centro de 200 metros para los lanzamientos programados con destino al resto de Castilla y León",
+      "fecha": "28/12/2026",
+      "ubicacion": "Valladolid",
+      "etiquetas": [
+        "Adjudicaciones"
+      ]
     }
   ]
 }
