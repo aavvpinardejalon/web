@@ -569,25 +569,31 @@ async function loadDocuments() {
         return;
     }
 
-    container.innerHTML = docs.map(doc => `
+    container.innerHTML = docs.map(doc => {
+        const fileUrl = doc.archivo ? encodeURI(doc.archivo) : "#";
+        const ext = (doc.archivo || "").split(".").pop().toUpperCase();
+        const badgeText = ext === "JPG" || ext === "JPEG" || ext === "PNG" ? "IMG" : "PDF";
+        return `
         <li class="doc-item">
             <div class="doc-item-main">
-                <span class="doc-pdf-badge" aria-hidden="true">PDF</span>
+                <span class="doc-pdf-badge" aria-hidden="true">${escapeHtml(badgeText)}</span>
                 <div class="doc-item-info">
                     <span class="doc-item-meta">${escapeHtml(doc.categoria || "Documento")} · ${escapeHtml(doc.fecha || "")}</span>
                     <h4 class="doc-item-title">${escapeHtml(doc.titulo)}</h4>
                     ${doc.descripcion ? `<p class="doc-item-desc">${escapeHtml(doc.descripcion)}</p>` : ""}
                 </div>
             </div>
-            <a href="${escapeHtml(doc.archivo || "#")}"
+            <a href="${escapeHtml(fileUrl)}"
                target="_blank"
                rel="noopener noreferrer"
+               download
                class="doc-download-btn"
                aria-label="Descargar ${escapeHtml(doc.titulo)}">
                 Descargar &darr;
             </a>
         </li>
-    `).join("");
+    `;
+    }).join("");
 }
 
 async function loadHomeGallery() {

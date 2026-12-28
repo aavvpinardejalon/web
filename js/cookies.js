@@ -298,7 +298,7 @@
 
                     <div class="cookie-modal-footer">
                         <button type="button" class="cookie-btn cookie-btn-neutral" data-close-cookie-modal>Cerrar</button>
-                        <a href="docs/estatutos-aavv-pinar-jalon.pdf" target="_blank" rel="noopener noreferrer" class="cookie-btn cookie-btn-accept">Descargar Estatutos (PDF)</a>
+                        <a href="docs/Estatutos.pdf" target="_blank" rel="noopener noreferrer" class="cookie-btn cookie-btn-accept">Descargar Estatutos (PDF)</a>
                     </div>
                 </div>
             </div>
