@@ -632,7 +632,6 @@ async function loadHomeGallery() {
                 ${mediaHtml}
                 ${videoIndicatorsHtml}
                 <div class="insta-overlay">
-                    <span class="insta-likes">♥ ${Number(item.likes) || 0}</span>
                     <p>${escapeHtml(item.titulo)}</p>
                 </div>
             </a>
@@ -779,9 +778,35 @@ function initInteractions() {
     });
 }
 
+async function loadSiteConfig() {
+    const countEl = document.getElementById("socios-count");
+    const growthEl = document.getElementById("socios-growth");
+    const stackMoreEl = document.getElementById("socios-stack-more");
+    if (!countEl && !growthEl && !stackMoreEl) return;
+
+    try {
+        const res = await fetch("data/config.json");
+        if (!res.ok) return;
+        const cfg = await res.json();
+        const total = Number(cfg.familiasAsociadas);
+        if (countEl && !isNaN(total)) {
+            countEl.textContent = total;
+            if (stackMoreEl) {
+                stackMoreEl.textContent = `+${Math.max(total - 4, 0)}`;
+            }
+        }
+        if (growthEl && cfg.crecimientoMensual) {
+            growthEl.textContent = cfg.crecimientoMensual;
+        }
+    } catch (_) {
+        // Conserva los valores por defecto del HTML si falla el fetch
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     initInteractions();
     Promise.all([
+        loadSiteConfig(),
         loadStories(),
         loadEvents(),
         loadFeed(),

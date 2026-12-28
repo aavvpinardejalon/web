@@ -92,7 +92,6 @@ collections:
               - { label: "Miniatura de respaldo (Unsplash opcional)", name: "miniaturaFallback", widget: "string", required: false }
               - { label: "Título del momento", name: "titulo", widget: "string" }
               - { label: "Fecha (dd/mm/yyyy)", name: "fecha", widget: "string" }
-              - { label: "Me gusta iniciales (♥)", name: "likes", widget: "number", default: 50, value_type: "int" }
               - label: "Categoría temática"
                 name: "categoria"
                 widget: "select"
@@ -100,7 +99,7 @@ collections:
                 default: "Comunidad"
               - { label: "Pie de foto / Descripción o hashtags", name: "pie", widget: "text" }
 
-      # 5. Gestión de Documentación y Transparencia (data/documentos.json)
+      # 4. Gestión de Documentación y Transparencia (data/documentos.json)
       - name: "documentos"
         label: "📄 Documentación y Transparencia (PDFs)"
         file: "data/documentos.json"
@@ -120,4 +119,13 @@ collections:
               - { label: "Fecha o año", name: "fecha", widget: "string" }
               - { label: "Descripción breve", name: "descripcion", widget: "string", required: false }
               - { label: "Archivo PDF (subir o indicar ruta en docs/)", name: "archivo", widget: "file" }
+
+      # 5. Configuración General de Portada (data/config.json)
+      - name: "configuracion"
+        label: "⚙️ Configuración General (Familias Asociadas)"
+        file: "data/config.json"
+        format: "json"
+        fields:
+          - { label: "Número de familias asociadas", name: "familiasAsociadas", widget: "number", default: 428, value_type: "int" }
+          - { label: "Texto de crecimiento (etiqueta verde)", name: "crecimientoMensual", widget: "string", default: "+34 este mes" }
 

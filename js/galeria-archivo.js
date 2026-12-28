@@ -196,8 +196,6 @@ function renderGalleryGrid() {
 
     grid.innerHTML = state.filteredItems.map((item, idx) => {
         const isVideo = item.tipo === "video";
-        const isLiked = state.likedIds.has(item.id);
-        const displayLikes = isLiked ? item.likes + 1 : item.likes;
         const thumbSrc = item.miniatura || item.url;
         const fallbackSrc = item.miniaturaFallback || thumbSrc;
 
@@ -236,7 +234,6 @@ function renderGalleryGrid() {
                     ${mediaElementHTML}
                     ${videoBadgesHTML}
                     <div class="insta-overlay gallery-card-overlay">
-                        <span class="insta-likes" data-card-like-id="${item.id}">♥ ${displayLikes}</span>
                         <h3 class="gallery-card-overlay-title">${item.titulo}</h3>
                     </div>
                 </div>
@@ -327,8 +324,6 @@ function renderLightboxSlide() {
     const dateEl = document.getElementById("lightbox-date");
     const titleEl = document.getElementById("lightbox-title");
     const descEl = document.getElementById("lightbox-desc");
-    const likeBtn = document.getElementById("lightbox-like-btn");
-    const likeCountEl = document.getElementById("lightbox-like-count");
     const counterPosEl = document.getElementById("lightbox-counter-pos");
 
     if (!stage) return;
@@ -408,16 +403,6 @@ function renderLightboxSlide() {
     if (titleEl) titleEl.textContent = item.titulo;
     if (descEl) descEl.textContent = item.pie || "";
 
-    const isLiked = state.likedIds.has(item.id);
-    const currentLikes = isLiked ? item.likes + 1 : item.likes;
-
-    if (likeBtn) {
-        likeBtn.classList.toggle("liked", isLiked);
-        likeBtn.setAttribute("aria-pressed", String(isLiked));
-    }
-    if (likeCountEl) {
-        likeCountEl.textContent = currentLikes;
-    }
     if (counterPosEl) {
         counterPosEl.textContent = `${state.currentIndex + 1} / ${state.filteredItems.length}`;
     }
@@ -498,7 +483,6 @@ function setupGalleryInteractions() {
     const closeBtn = document.getElementById("lightbox-close");
     const prevBtn = document.getElementById("lightbox-prev");
     const nextBtn = document.getElementById("lightbox-next");
-    const likeBtn = document.getElementById("lightbox-like-btn");
 
     if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
     if (prevBtn) prevBtn.addEventListener("click", () => navigateLightbox(-1));
@@ -508,31 +492,6 @@ function setupGalleryInteractions() {
         modal.addEventListener("click", (e) => {
             if (e.target === modal || e.target.classList.contains("lightbox-content")) {
                 closeLightbox();
-            }
-        });
-    }
-
-    if (likeBtn) {
-        likeBtn.addEventListener("click", () => {
-            const item = state.filteredItems[state.currentIndex];
-            if (!item) return;
-
-            if (state.likedIds.has(item.id)) {
-                state.likedIds.delete(item.id);
-            } else {
-                state.likedIds.add(item.id);
-            }
-
-            const isLiked = state.likedIds.has(item.id);
-            const updatedLikes = isLiked ? item.likes + 1 : item.likes;
-
-            likeBtn.classList.toggle("liked", isLiked);
-            const likeCountEl = document.getElementById("lightbox-like-count");
-            if (likeCountEl) likeCountEl.textContent = updatedLikes;
-
-            const cardLikeBadge = document.querySelector(`[data-card-like-id="${item.id}"]`);
-            if (cardLikeBadge) {
-                cardLikeBadge.textContent = `♥ ${updatedLikes}`;
             }
         });
     }
