@@ -352,7 +352,9 @@
                             </div>
                         </div>
 
-                        <form class="chat-form" id="buzon-form">
+                        <form class="chat-form" id="buzon-form" name="buzon-vecinal" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                            <input type="hidden" name="form-name" value="buzon-vecinal">
+                            <p hidden><label>No rellenar: <input name="bot-field"></label></p>
                             <div class="chat-type-selector" role="radiogroup" aria-label="Tipo de mensaje">
                                 <label class="chip-radio">
                                     <input type="radio" name="tipo" value="Propuesta / Idea" checked>
@@ -534,7 +536,7 @@
         }
     </script>
     <script src="js/notice-bar.js" defer></script>
-    <script src="js/main.js?v=20261228d" defer></script>
+    <script src="js/main.js?v=20261230" defer></script>
     <script src="js/cookies.js" defer></script>
 </body>
 </html>
