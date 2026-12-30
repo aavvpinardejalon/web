@@ -322,20 +322,6 @@
       "dia": "04",
       "fecha": "04/10/2024",
       "enlaceCalendar": ""
-    },
-    {
-      "cuentaAtras": "Cuenta atrás",
-      "descripcion": "Cuentacuentos infantil en la plaza.",
-      "lugar": "Pinar de Jalón",
-      "categoria": "Infantil",
-      "imagen": "/img/uploads/tiedra.png",
-      "hora": "10:00",
-      "esPasado": false,
-      "titulo": "Prueba",
-      "id": 20,
-      "mes": "ene",
-      "dia": "01",
-      "fecha": "01/01/2027"
     }
   ]
 }
