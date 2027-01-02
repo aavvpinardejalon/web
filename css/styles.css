@@ -2341,8 +2341,9 @@ button, input, textarea {
     }
 
     .bento-logo-card {
-        max-width: 280px;
-        margin: 0 auto;
+        width: 100%;
+        max-width: none;
+        max-height: 360px;
     }
 
     .bento-main {
