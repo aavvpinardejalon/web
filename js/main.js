@@ -232,36 +232,7 @@ const FALLBACK_DATA = {
             pie: "Vídeo resumen del desfile de disfraces y animación en la Plaza Everest 🎭🎶"
         }
     ],
-    documentos: [
-        {
-            titulo: "Estatutos de la Asociación Vecinal Pinar de Jalón",
-            categoria: "Normativa",
-            fecha: "2026",
-            descripcion: "Estatutos oficiales inscritos conforme a la Ley Orgánica 1/2002.",
-            archivo: "docs/estatutos-aavv-pinar-jalon.pdf"
-        },
-        {
-            titulo: "Acta de la Asamblea General Anual 2026",
-            categoria: "Actas",
-            fecha: "21/03/2026",
-            descripcion: "Resumen de acuerdos, aprobación de cuentas y prioridades del barrio.",
-            archivo: "docs/acta-asamblea-2026.pdf"
-        },
-        {
-            titulo: "Proyecto de Renaturalización RePinar",
-            categoria: "Proyectos",
-            fecha: "2025",
-            descripcion: "Propuesta de anillo verde, parcela de C/ Aneto y refugio de fauna en el Canal del Duero.",
-            archivo: "docs/proyecto-repinar.pdf"
-        },
-        {
-            titulo: "Dossier de Movilidad: AUVASA y Transporte Escolar",
-            categoria: "Movilidad",
-            fecha: "2026",
-            descripcion: "Peticiones vecinales de mejora de frecuencias de autobús y rutas escolares.",
-            archivo: "docs/dossier-movilidad-pinar-jalon.pdf"
-        }
-    ]
+    documentos: []
 };
 
 let loadedFeedNews = [];
@@ -279,7 +250,7 @@ function escapeHtml(str = "") {
 // Soporta tanto array directo como { items: [...] } (formato de Decap CMS)
 async function fetchCollection(url, fallbackKey) {
     try {
-        const response = await fetch(url);
+        const response = await fetch(url, { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const json = await response.json();
         return Array.isArray(json) ? json : (json.items || []);
@@ -307,7 +278,7 @@ async function loadStories() {
 
     const todasLasNoticias = await fetchCollection("data/noticias.json", "noticias");
     const ordenadas = [...todasLasNoticias].sort((a, b) => parseEventDateDMY(b.fecha) - parseEventDateDMY(a.fecha));
-    const recientes = ordenadas.slice(0, 8);
+    const recientes = ordenadas.slice(0, 6);
     loadedStoryNews = recientes;
 
     container.innerHTML = recientes.map((post, index) => {
@@ -565,11 +536,14 @@ async function loadDocuments() {
 
     const docs = await fetchCollection("data/documentos.json", "documentos");
     if (docs.length === 0) {
-        container.innerHTML = `<li class="doc-empty">No hay documentos publicados por el momento.</li>`;
+        container.innerHTML = `<li class="doc-empty">Próximamente iremos publicando aquí documentos, bases y actas del barrio.</li>`;
         return;
     }
 
-    container.innerHTML = docs.map(doc => {
+    const MAX_HOME_DOCS = 3;
+    const visibles = docs.slice(0, MAX_HOME_DOCS);
+
+    container.innerHTML = visibles.map(doc => {
         const fileUrl = doc.archivo ? encodeURI(doc.archivo) : "#";
         const ext = (doc.archivo || "").split(".").pop().toUpperCase();
         const badgeText = ext === "JPG" || ext === "JPEG" || ext === "PNG" ? "IMG" : "PDF";
@@ -594,6 +568,22 @@ async function loadDocuments() {
         </li>
     `;
     }).join("");
+
+    const parentContent = container.parentElement;
+    if (parentContent) {
+        const existingMore = parentContent.querySelector(".docs-view-more-wrap");
+        if (existingMore) existingMore.remove();
+
+        if (docs.length > MAX_HOME_DOCS) {
+            parentContent.insertAdjacentHTML("beforeend", `
+                <div class="docs-view-more-wrap">
+                    <a href="docuteca.html" class="docs-view-more-link">
+                        Ver todos los documentos (${docs.length}) &rarr;
+                    </a>
+                </div>
+            `);
+        }
+    }
 }
 
 async function loadHomeGallery() {
@@ -738,6 +728,53 @@ function initInteractions() {
         });
     }
 
+    const barrioModal = document.getElementById("barrio-info-modal");
+    const heroMainCard = document.getElementById("hero-main-card");
+    const openBarrioModal = () => {
+        if (!barrioModal) return;
+        barrioModal.classList.add("is-open");
+        barrioModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    };
+    const closeBarrioModal = () => {
+        if (!barrioModal) return;
+        barrioModal.classList.remove("is-open");
+        barrioModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    };
+
+    if (barrioModal) {
+        document.querySelectorAll("[data-open-barrio-modal]").forEach(el => {
+            el.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openBarrioModal();
+            });
+        });
+
+        if (heroMainCard) {
+            heroMainCard.addEventListener("click", (e) => {
+                if (e.target.closest(".bento-hero-actions a")) return;
+                openBarrioModal();
+            });
+        }
+
+        barrioModal.addEventListener("click", (e) => {
+            if (
+                e.target === barrioModal ||
+                e.target.closest(".news-reader-close") ||
+                e.target.closest(".news-reader-close-btn")
+            ) {
+                closeBarrioModal();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && barrioModal.classList.contains("is-open")) {
+                closeBarrioModal();
+            }
+        });
+    }
+
     const newsModal = document.getElementById("news-reader-modal");
     if (newsModal) {
         newsModal.addEventListener("click", (e) => {
@@ -764,12 +801,31 @@ function initInteractions() {
     const buzonForm = document.getElementById("buzon-form");
     const feedback = document.getElementById("form-feedback");
     if (buzonForm && feedback) {
-        buzonForm.addEventListener("submit", (e) => {
+        buzonForm.addEventListener("submit", async (e) => {
             e.preventDefault();
+            const submitBtn = buzonForm.querySelector('button[type="submit"]');
             const nombreInput = document.getElementById("vecino-nombre");
-            const nombre = nombreInput ? nombreInput.value : "vecino/a";
-            feedback.textContent = `¡Gracias, ${nombre}! Tu mensaje ha sido registrado en el Buzón de la Asociación.`;
-            buzonForm.reset();
+            const nombre = nombreInput ? nombreInput.value.trim() : "vecino/a";
+
+            if (submitBtn) submitBtn.disabled = true;
+            feedback.textContent = "Enviando mensaje...";
+
+            try {
+                const formData = new FormData(buzonForm);
+                const res = await fetch("/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams(formData).toString()
+                });
+
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                feedback.textContent = `¡Gracias, ${nombre}! Tu mensaje ha sido enviado al Buzón de la Asociación.`;
+                buzonForm.reset();
+            } catch (_) {
+                feedback.textContent = "No se pudo enviar en este momento. Puedes escribirnos a asociacionvecinospinardejalon@gmail.com.";
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
         });
     }
 
@@ -788,10 +844,12 @@ async function loadSiteConfig() {
     const countEl = document.getElementById("socios-count");
     const growthEl = document.getElementById("socios-growth");
     const stackMoreEl = document.getElementById("socios-stack-more");
-    if (!countEl && !growthEl && !stackMoreEl) return;
+    const barrioTitleEl = document.getElementById("barrio-modal-title");
+    const barrioSubEl = document.getElementById("barrio-modal-subtitle");
+    const barrioBodyEl = document.getElementById("barrio-modal-body");
 
     try {
-        const res = await fetch("data/config.json");
+        const res = await fetch("data/config.json", { cache: "no-store" });
         if (!res.ok) return;
         const cfg = await res.json();
         const total = Number(cfg.familiasAsociadas);
@@ -803,6 +861,19 @@ async function loadSiteConfig() {
         }
         if (growthEl && cfg.crecimientoMensual) {
             growthEl.textContent = cfg.crecimientoMensual;
+        }
+        if (barrioTitleEl && cfg.sobreBarrioTitulo) {
+            barrioTitleEl.textContent = cfg.sobreBarrioTitulo;
+        }
+        if (barrioSubEl && cfg.sobreBarrioSubtitulo) {
+            barrioSubEl.textContent = cfg.sobreBarrioSubtitulo;
+        }
+        if (barrioBodyEl && cfg.sobreBarrioTexto) {
+            const parrafos = String(cfg.sobreBarrioTexto).split(/\n\s*\n/).filter(Boolean);
+            barrioBodyEl.innerHTML = parrafos.map((p, idx) => {
+                const html = escapeHtml(p).replace(/\n/g, "<br>");
+                return idx === parrafos.length - 1 ? `<p><strong>${html}</strong></p>` : `<p>${html}</p>`;
+            }).join("");
         }
     } catch (_) {
         // Conserva los valores por defecto del HTML si falla el fetch

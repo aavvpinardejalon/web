@@ -1,4 +1,5 @@
 {
+<<<<<<< Updated upstream
   "items": [
     {
       "titulo": "Pregón V Fiestas Pinar de Jalón (Alberto Sánchez)",
@@ -36,4 +37,7 @@
       "archivo": "docs/Estatutos.pdf"
     }
   ]
+=======
+  "items": []
+>>>>>>> Stashed changes
 }

@@ -116,9 +116,17 @@ const state = {
     filteredItems: [],
     activeFormat: "all",
     activeCategory: "all",
+    searchQuery: "",
     currentIndex: -1,
     likedIds: new Set()
 };
+
+function normalizeText(str = "") {
+    return String(str)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
 
 function parseDateDMY(dateStr) {
     if (!dateStr || typeof dateStr !== "string") return 0;
@@ -130,7 +138,7 @@ function parseDateDMY(dateStr) {
 
 async function fetchGalleryData() {
     try {
-        const response = await fetch("data/galeria.json");
+        const response = await fetch("data/galeria.json", { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         return Array.isArray(data) ? data : (data.items || []);
@@ -141,6 +149,8 @@ async function fetchGalleryData() {
 }
 
 function applyGalleryFilters() {
+    const normQuery = normalizeText(state.searchQuery.trim());
+
     state.filteredItems = state.allItems.filter((item) => {
         const matchesFormat =
             state.activeFormat === "all" ||
@@ -150,7 +160,13 @@ function applyGalleryFilters() {
             state.activeCategory === "all" ||
             (item.categoria && item.categoria.toLowerCase() === state.activeCategory.toLowerCase());
 
-        return matchesFormat && matchesCategory;
+        if (!matchesFormat || !matchesCategory) return false;
+        if (!normQuery) return true;
+
+        const searchable = normalizeText(
+            `${item.titulo || ""} ${item.pie || ""} ${item.categoria || ""} ${item.fecha || ""}`
+        );
+        return searchable.includes(normQuery);
     });
 
     renderGalleryGrid();
@@ -161,12 +177,17 @@ function updateGalleryStatusBar() {
     const countEl = document.getElementById("gallery-results-count");
     const resetBtn = document.getElementById("reset-gallery-filters-btn");
 
+    const hasFilters =
+        state.activeFormat !== "all" ||
+        state.activeCategory !== "all" ||
+        state.searchQuery.trim() !== "";
+
     if (countEl) {
         const total = state.filteredItems.length;
         const videosCount = state.filteredItems.filter(i => i.tipo === "video").length;
         const photosCount = total - videosCount;
 
-        if (state.activeFormat === "all" && state.activeCategory === "all") {
+        if (!hasFilters) {
             countEl.textContent = `Mostrando ${total} elementos multimedia (${photosCount} fotos y ${videosCount} vídeos)`;
         } else {
             countEl.textContent = `${total} ${total === 1 ? "elemento encontrado" : "elementos encontrados"}`;
@@ -174,7 +195,6 @@ function updateGalleryStatusBar() {
     }
 
     if (resetBtn) {
-        const hasFilters = state.activeFormat !== "all" || state.activeCategory !== "all";
         resetBtn.hidden = !hasFilters;
     }
 }
@@ -435,11 +455,21 @@ function setupGalleryInteractions() {
         });
     });
 
+    const searchInput = document.getElementById("gallery-search-input");
+    if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+            state.searchQuery = e.target.value;
+            applyGalleryFilters();
+        });
+    }
+
     const resetBtn = document.getElementById("reset-gallery-filters-btn");
     if (resetBtn) {
         resetBtn.addEventListener("click", () => {
             state.activeFormat = "all";
             state.activeCategory = "all";
+            state.searchQuery = "";
+            if (searchInput) searchInput.value = "";
 
             formatBtns.forEach((b) => {
                 const isAll = b.getAttribute("data-format") === "all";

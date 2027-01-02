@@ -87,8 +87,8 @@ collections:
                   - { label: "📷 Fotografía", value: "imagen" }
                   - { label: "🎬 Vídeo (MP4 / YouTube / Reel)", value: "video" }
                 default: "imagen"
-              - { label: "URL del archivo (ruta en img/, vídeo .mp4 o enlace de YouTube)", name: "url", widget: "string" }
-              - { label: "Miniatura / Portada", name: "miniatura", widget: "image" }
+              - { label: "Archivo multimedia o URL (subir foto/vídeo .mp4 o pegar enlace de YouTube)", name: "url", widget: "file" }
+              - { label: "Miniatura / Portada (opcional en vídeos MP4)", name: "miniatura", widget: "image", required: false }
               - { label: "Miniatura de respaldo (Unsplash opcional)", name: "miniaturaFallback", widget: "string", required: false }
               - { label: "Título del momento", name: "titulo", widget: "string" }
               - { label: "Fecha (dd/mm/yyyy)", name: "fecha", widget: "string" }
@@ -99,9 +99,9 @@ collections:
                 default: "Comunidad"
               - { label: "Pie de foto / Descripción o hashtags", name: "pie", widget: "text" }
 
-      # 4. Gestión de Documentación y Transparencia (data/documentos.json)
+      # 4. Gestión de la Docuteca (data/documentos.json)
       - name: "documentos"
-        label: "📄 Documentación y Transparencia (PDFs)"
+        label: "📄 Docuteca (Archivo Documental)"
         file: "data/documentos.json"
         format: "json"
         fields:
@@ -122,10 +122,13 @@ collections:
 
       # 5. Configuración General de Portada (data/config.json)
       - name: "configuracion"
-        label: "⚙️ Configuración General (Familias Asociadas)"
+        label: "⚙️ Configuración General (Portada y Barrio)"
         file: "data/config.json"
         format: "json"
         fields:
           - { label: "Número de familias asociadas", name: "familiasAsociadas", widget: "number", default: 428, value_type: "int" }
           - { label: "Texto de crecimiento (etiqueta verde)", name: "crecimientoMensual", widget: "string", default: "+34 este mes" }
+          - { label: "Título del modal 'Sobre el barrio'", name: "sobreBarrioTitulo", widget: "string", default: "Pinar de Jalón: Nuestro barrio, nuestra comunidad" }
+          - { label: "Subtítulo del modal 'Sobre el barrio'", name: "sobreBarrioSubtitulo", widget: "string", default: "Conoce nuestro barrio · Valladolid" }
+          - { label: "Texto completo 'Sobre el barrio' (separa párrafos con una línea en blanco)", name: "sobreBarrioTexto", widget: "text" }
 

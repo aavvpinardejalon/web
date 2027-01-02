@@ -387,9 +387,9 @@
     {
       "id": 33,
       "tipo": "imagen",
-      "url": "img/63dacb_7f1fe8fe979e4112ae4a36c9cc0fe1ba~mv2.jpg",
-      "miniatura": "img/63dacb_7f1fe8fe979e4112ae4a36c9cc0fe1ba~mv2.jpg",
-      "miniaturaFallback": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+      "url": "img/dino.jpg",
+      "miniatura": "img/dino.jpg",
+      "miniaturaFallback": "img/dino.jpg",
       "titulo": "Carnaval 2025 · Fiesta en Plaza Everest (1)",
       "fecha": "03/03/2025",
       "likes": 116,
@@ -399,26 +399,26 @@
     {
       "id": 34,
       "tipo": "imagen",
-      "url": "img/63dacb_66ff8d4b602a407aaf0d5aeea8098884~mv2.jpg",
-      "miniatura": "img/63dacb_66ff8d4b602a407aaf0d5aeea8098884~mv2.jpg",
-      "miniaturaFallback": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+      "url": "img/IMG_20250315_034923.jpg",
+      "miniatura": "img/IMG_20250315_034923.jpg",
+      "miniaturaFallback": "img/IMG_20250315_034923.jpg",
       "titulo": "Carnaval 2025 · Fiesta en Plaza Everest (2)",
       "fecha": "03/03/2025",
-      "likes": 118,
+      "likes": 85,
       "categoria": "Fiestas",
-      "pie": "Tarde de disfraces y música en el Carnaval 2025 🎉 #CarnavalPinarDeJalón"
+      "pie": "Disfraces y ambiente vecinal durante el Carnaval 2025 en la Plaza Everest 🎭🎶 #CarnavalPinarDeJalón"
     },
     {
       "id": 35,
       "tipo": "imagen",
-      "url": "img/63dacb_6542ccea433a4c33aeec1dfc42149c17~mv2.jpg",
-      "miniatura": "img/63dacb_6542ccea433a4c33aeec1dfc42149c17~mv2.jpg",
-      "miniaturaFallback": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+      "url": "img/IMG_20250315_034801.jpg",
+      "miniatura": "img/IMG_20250315_034801.jpg",
+      "miniaturaFallback": "img/IMG_20250315_034801.jpg",
       "titulo": "Carnaval 2025 · Fiesta en Plaza Everest (3)",
       "fecha": "03/03/2025",
-      "likes": 124,
+      "likes": 82,
       "categoria": "Fiestas",
-      "pie": "Familias disfrutando del Carnaval 2025 en el barrio 🥳 #CarnavalPinarDeJalón"
+      "pie": "Celebración del Carnaval 2025 con las familias del barrio en Pinar de Jalón 🥳🎉 #CarnavalPinarDeJalón"
     },
     {
       "id": 36,
@@ -483,8 +483,8 @@
     {
       "id": 41,
       "tipo": "imagen",
-      "url": "img/Vanesa Manrique Moncayo 46_1er premio Ch.jpg",
-      "miniatura": "img/Vanesa Manrique Moncayo 46_1er premio Ch.jpg",
+      "url": "img/Vanesa Manrique Moncayo 46_1er premio Chalets.jpg",
+      "miniatura": "img/Vanesa Manrique Moncayo 46_1er premio Chalets.jpg",
       "miniaturaFallback": "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80",
       "titulo": "I Luce Jalón 2024 · Primer premio",
       "fecha": "22/12/2024",
@@ -495,8 +495,8 @@
     {
       "id": 42,
       "tipo": "imagen",
-      "url": "img/63dacb_9ac7cff5c9604fa98a213725944136a4~mv2.jpeg",
-      "miniatura": "img/63dacb_9ac7cff5c9604fa98a213725944136a4~mv2.jpeg",
+      "url": "img/Angélica Calvitero 9.jpg",
+      "miniatura": "img/Angélica Calvitero 9.jpg",
       "miniaturaFallback": "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80",
       "titulo": "I Luce Jalón 2024 · Participantes",
       "fecha": "22/12/2024",

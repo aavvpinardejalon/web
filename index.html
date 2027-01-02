@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css?v=20261228b">
+    <link rel="stylesheet" href="css/styles.css?v=20270102h">
 
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
@@ -75,12 +75,26 @@
         <!-- Historias destacadas -->
         <section id="historias" class="stories-section" aria-label="Historias destacadas del barrio">
             <div class="container">
-                <div id="stories-container" class="stories-bar" aria-live="polite">
-                    <div class="story-skeleton" aria-hidden="true"></div>
-                    <div class="story-skeleton" aria-hidden="true"></div>
-                    <div class="story-skeleton" aria-hidden="true"></div>
-                    <div class="story-skeleton" aria-hidden="true"></div>
-                    <div class="story-skeleton" aria-hidden="true"></div>
+                <div class="stories-top-row">
+                    <div id="stories-container" class="stories-bar" aria-live="polite">
+                        <div class="story-skeleton" aria-hidden="true"></div>
+                        <div class="story-skeleton" aria-hidden="true"></div>
+                        <div class="story-skeleton" aria-hidden="true"></div>
+                        <div class="story-skeleton" aria-hidden="true"></div>
+                        <div class="story-skeleton" aria-hidden="true"></div>
+                    </div>
+
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe234P_kXXnZtlFomOUHSX8b2E5OdDujuTPMG-trZrgdKHU5w/viewform"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="bento-card stories-socios-card"
+                       aria-label="Familias asociadas a la AAVV Pinar de Jalón">
+                        <div class="stories-socios-top">
+                            <span class="social-number" id="socios-count">428</span>
+                            <span class="growth-pill" id="socios-growth">+34 este mes</span>
+                        </div>
+                        <span class="stories-socios-label">familias asociadas</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -90,7 +104,14 @@
             <div class="container">
                 <div class="bento-grid">
 
-                    <article class="bento-card bento-main">
+                    <button type="button" class="bento-card bento-logo-card" data-open-barrio-modal aria-label="Conoce la historia de Pinar de Jalón">
+                        <img src="img/logo.png"
+                             onerror="this.onerror=null;this.src='img/logo.avif';"
+                             alt="Escudo oficial de la Asociación Vecinal Pinar de Jalón"
+                             class="bento-logo-img">
+                    </button>
+
+                    <article class="bento-card bento-main" id="hero-main-card">
                         <img src="img/hero-pinar.jpg"
                              onerror="this.onerror=null;this.src='img/inicio.avif';"
                              alt="Panorámica del barrio Pinar de Jalón en Valladolid rodeado de naturaleza"
@@ -103,7 +124,7 @@
                             </div>
                             <h1 class="bento-hero-title">Pinar de Jalón: Nuestro barrio, nuestra comunidad</h1>
                             <p class="bento-hero-desc">
-                                Unimos a las familias del barrio para disfrutar de nuestro entorno forestal, organizar actividades culturales y deportivas, y defender las mejoras que Pinar de Jalón merece.
+                                Unimos a las familias del barrio para disfrutar de nuestro entorno forestal, organizar actividades culturales y deportivas, y defender las mejoras que Pinar de Jalón merece. <button type="button" class="hero-read-more" data-open-barrio-modal>Ver más</button>
                             </p>
                             <div class="bento-hero-actions">
                                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSe234P_kXXnZtlFomOUHSX8b2E5OdDujuTPMG-trZrgdKHU5w/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-cta-warm">Hazte socio / Colabora</a>
@@ -111,32 +132,6 @@
                                 <a href="#feed" class="btn btn-glass">Ver noticias</a>
                             </div>
                         </div>
-                    </article>
-
-                    <!-- Contador de familias asociadas -->
-                    <article class="bento-card bento-social">
-                        <div class="bento-social-top">
-                            <span class="bento-tag-green">Comunidad en crecimiento</span>
-                            <span class="growth-pill" id="socios-growth">+34 este mes</span>
-                        </div>
-
-                        <div class="social-counter-block">
-                            <span class="social-number" id="socios-count">428</span>
-                            <h2 class="social-label">familias asociadas</h2>
-                        </div>
-
-                        <div class="avatar-stack-row">
-                            <div class="avatar-stack" aria-hidden="true">
-                                <span class="stack-item" style="background:#1B4D3E;">MG</span>
-                                <span class="stack-item" style="background:#2D6A4F;">CR</span>
-                                <span class="stack-item" style="background:#E76F51;">AL</span>
-                                <span class="stack-item" style="background:#40916C;">JP</span>
-                                <span class="stack-item stack-more" id="socios-stack-more">+424</span>
-                            </div>
-                            <p class="avatar-stack-text">Cuantos más seamos, más fuerza tiene nuestra voz ante las instituciones.</p>
-                        </div>
-
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe234P_kXXnZtlFomOUHSX8b2E5OdDujuTPMG-trZrgdKHU5w/viewform" target="_blank" rel="noopener noreferrer" class="bento-inline-link">Hazte socio en 1 minuto &rarr;</a>
                     </article>
 
                 </div>
@@ -227,13 +222,14 @@
         </section>
 
         <!-- Transparencia y Guía Útil del Barrio -->
-        <section id="barrio-util" class="section barrio-util-section" aria-label="Transparencia y guía útil del barrio">
+        <!-- Documentación y Guía Útil del Barrio -->
+        <section id="barrio-util" class="section barrio-util-section" aria-label="Documentación y guía útil del barrio">
             <div class="container">
                 <div class="section-header">
                     <div>
                         <span class="section-pill">📂 Información de servicio</span>
-                        <h2 class="section-title">Transparencia y Guía Útil del Barrio</h2>
-                        <p class="section-subtitle">Documentación pública de la asociación y datos prácticos para el día a día en Pinar de Jalón</p>
+                        <h2 class="section-title">Documentación y Guía Útil del Barrio</h2>
+                        <p class="section-subtitle">Archivo documental de la asociación y datos prácticos para el día a día en Pinar de Jalón</p>
                     </div>
                 </div>
 
@@ -241,8 +237,8 @@
                     <article class="bento-card util-docs-card">
                         <button type="button" class="bento-accordion-trigger" aria-expanded="false">
                             <span class="util-card-head">
-                                <span class="util-card-eyebrow">Rendición de cuentas</span>
-                                <h3>Documentación y Transparencia</h3>
+                                <span class="util-card-eyebrow">Archivo documental</span>
+                                <h3>Docuteca</h3>
                             </span>
                             <span class="accordion-chevron" aria-hidden="true">⌄</span>
                         </button>
@@ -441,6 +437,7 @@
                         <li><a href="eventos.html">Agenda de Eventos</a></li>
                         <li><a href="noticias.html">Histórico de Noticias</a></li>
                         <li><a href="galeria.html">Galería Multimedia</a></li>
+                        <li><a href="docuteca.html">Docuteca</a></li>
                         <li><a href="#participa">Buzón Vecinal</a></li>
                     </ul>
                 </div>
@@ -470,6 +467,40 @@
             </div>
         </div>
     </footer>
+
+    <!-- Modal sobre el barrio -->
+    <div class="news-reader-backdrop" id="barrio-info-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="barrio-modal-title">
+        <div class="news-reader-card">
+            <div class="news-reader-header">
+                <div class="news-reader-author">
+                    <img src="img/logo.png" onerror="this.onerror=null;this.src='img/logo.avif';" alt="AAVV Pinar de Jalón" width="38" height="38">
+                    <div>
+                        <span class="news-reader-org">AAVV Pinar de Jalón <span class="verified-check">✓</span></span>
+                        <span class="news-reader-meta" id="barrio-modal-subtitle">Conoce nuestro barrio · Valladolid</span>
+                    </div>
+                </div>
+                <button type="button" class="news-reader-close" aria-label="Cerrar ventana">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="news-reader-scroll">
+                <h2 class="news-reader-title" id="barrio-modal-title">Pinar de Jalón: Nuestro barrio, nuestra comunidad</h2>
+                <div class="news-reader-body" id="barrio-modal-body">
+                    <p>Pinar de Jalón está al sureste de Valladolid, encajado entre la VA-20, la VA-30, las carreteras de Madrid y Segovia y el Polígono de San Cristóbal. Donde antes solo había pinos, cultivos y huertas regadas por el Canal del Duero, hoy levantamos nuestro barrio. Los primeros pisos llegaron en 2006 y desde entonces no paramos de crecer.</p>
+                    <p>Vivimos en un sitio tranquilo y verde, a un paseo de Delicias y de Vallsur. Aún tenemos retos por delante, como cuidar nuestro pinar o darle vida por fin a la parcela de la calle Aneto.</p>
+                    <p>Nuestro día a día gira entre la Plaza Everest, el parque y la zona deportiva junto al canal. El comercio de barrio late en la calle Kilimanjaro —con nuestros bares de siempre, frutería, quiosco, peluquería, clínica dental— y se extiende hasta Mulhacén y los talleres y empresas de la zona.</p>
+                    <p>Y no nos falta alegría: corremos la Jalonrun en diciembre, celebramos Carnaval, montamos nuestro propio Jalonween y cerramos septiembre con las fiestas del barrio. Desde la asociación queremos seguir sumando planes contigo.</p>
+                    <p><strong>Si ya eres socio, ¡bienvenido! Y si aún no lo eres, apúntate, que te estamos esperando.</strong></p>
+                </div>
+            </div>
+
+            <div class="news-reader-footer">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSe234P_kXXnZtlFomOUHSX8b2E5OdDujuTPMG-trZrgdKHU5w/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-cta-warm">Apúntate / Hazte socio</a>
+                <button type="button" class="btn btn-outline-dark news-reader-close-btn">Cerrar</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Modal de lectura completa de noticias -->
     <div class="news-reader-backdrop" id="news-reader-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="news-reader-title">
@@ -535,8 +566,8 @@
             });
         }
     </script>
-    <script src="js/notice-bar.js" defer></script>
-    <script src="js/main.js?v=20261230" defer></script>
+    <script src="js/notice-bar.js?v=20270102g" defer></script>
+    <script src="js/main.js?v=20270102h" defer></script>
     <script src="js/cookies.js" defer></script>
 </body>
 </html>

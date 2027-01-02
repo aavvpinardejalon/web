@@ -369,7 +369,7 @@ function setStatusTabUI(status) {
 
 async function initEventsArchive() {
     try {
-        const res = await fetch("data/eventos.json");
+        const res = await fetch("data/eventos.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         allEvents = Array.isArray(data) ? data : (data.items || []);

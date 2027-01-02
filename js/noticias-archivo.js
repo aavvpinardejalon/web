@@ -327,7 +327,7 @@ function parseNewsDateDMY(dateStr = "") {
 
 async function initArchive() {
     try {
-        const res = await fetch("data/noticias.json");
+        const res = await fetch("data/noticias.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         allNews = Array.isArray(data) ? data : (data.items || []);
